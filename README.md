@@ -12,7 +12,12 @@ LLM, or network call after installation.
 The six committed documents are deterministic and entirely synthetic. The people,
 organizations, invoice numbers, payment numbers, and `.test` email addresses are fictional.
 
-## What this example proves
+> **Version scope** — This example pins DocChrono 0.1.0, an alpha release.
+> The [reviewed contract walkthrough](https://github.com/docchrono/docchrono/tree/812a11a1af706e93a26dce20275fe2f4ee8f7107/examples/contract-review)
+> uses a [separate development checkout](https://github.com/docchrono/docchrono/pull/9).
+> [Browse the examples](https://github.com/docchrono#examples).
+
+## What this example checks
 
 - Polarity is preserved: an asserted claim can be `AFFIRMED` or `NEGATED`.
 - Every extracted claim can be traced back to an exact quote and source filename.
@@ -20,14 +25,13 @@ organizations, invoice numbers, payment numbers, and `.test` email addresses are
   supporting and opposing source claims.
 - Negated event claims remain inspectable as claims but do not become affirmative events in
   the chronology.
-- Similar names can be placed in DocChrono's review queue instead of being automatically
-  merged.
+- The fixture puts a similar-name pair in the review queue. Version 0.1.0 can also
+  combine matching names across records. Verify identity against the passages.
 - A saved case can be loaded with its evidence links intact.
 
-This example does **not** claim that DocChrono adjudicates contradictions or determines a
-compliance outcome. It surfaces source claims for a human reviewer. “Supporting” and
-“opposing” describe polarity relative to a graph relationship; they do not mean “true” and
-“false.”
+“Supporting” and “opposing” describe polarity relative to a graph relationship. A human
+reviewer must decide how the passages relate to the control in question. Check message
+transport separately, since the historical header rules cannot establish receipt.
 
 ## Run it
 
@@ -51,7 +55,7 @@ Or on Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
-Install the exact production release and run the demo:
+Install the pinned package and run the demo.
 
 ```bash
 python -m pip install -r requirements.txt
